@@ -1,0 +1,6 @@
+{
+  "name": "FXS PROXY",
+  "description": "VPS-hostable HTTP/HTTPS CONNECT forward proxy and control panel by SIFAT for GoatBot V2, Mirai, FCA bots, Axios, and automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

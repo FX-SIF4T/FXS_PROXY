@@ -1,0 +1,40 @@
+# FXS PROXY — systemd Service Template
+# Author: SIFAT
+#
+# Install on Ubuntu/Debian VPS:
+#   sudo cp fxs-proxy.service /etc/systemd/system/fxs-proxy.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fxs-proxy
+#   sudo systemctl status fxs-proxy
+
+[Unit]
+Description=FXS PROXY — HTTP/HTTPS CONNECT Forward Proxy by SIFAT
+Documentation=https://github.com/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fxsproxy
+Group=fxsproxy
+WorkingDirectory=/opt/fxs-proxy
+EnvironmentFile=/opt/fxs-proxy/.env
+ExecStart=/usr/bin/node /opt/fxs-proxy/proxy-server.mjs
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/fxs-proxy
+LimitNOFILE=65536
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fxs-proxy
+
+[Install]
+WantedBy=multi-user.target
